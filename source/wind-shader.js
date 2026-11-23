@@ -48,36 +48,24 @@ windShader.GLOBAL_VERTEX =
 
 // ****************************************************************
 windShader.GLOBAL_FRAGMENT =
-"precision highp float;"                                                               + "\n" +
-""                                                                                     + "\n" +
-"uniform mediump vec4 u_v4Color;"                                                      + "\n" +
-""                                                                                     + "\n" +
-"#if (__VERSION__ >= 300)"                                                             + "\n" +
-"    #define coreIntMod(a,b) ((a) % (b))"                                              + "\n" +
-"#else"                                                                                + "\n" +
-"    int   coreIntMod(const in int   a, const in int b) {return (a - (b * (a / b)));}" + "\n" +
-"    ivec2 coreIntMod(const in ivec2 a, const in int b) {return (a - (b * (a / b)));}" + "\n" +
-"    ivec3 coreIntMod(const in ivec3 a, const in int b) {return (a - (b * (a / b)));}" + "\n" +
-"    ivec4 coreIntMod(const in ivec4 a, const in int b) {return (a - (b * (a / b)));}" + "\n" +
-"#endif"                                                                               + "\n" +
-""                                                                                     + "\n" +
-"float coreDither(const in ivec2 i2PixelCoord)"                                        + "\n" +
-"{"                                                                                    + "\n" +
-"    mat4 c_m4Matrix = mat4( 0.0,  8.0,  2.0, 10.0,"                                   + "\n" +
-"                           12.0,  4.0, 14.0,  6.0,"                                   + "\n" +
-"                            3.0, 11.0,  1.0,  9.0,"                                   + "\n" +
-"                           15.0,  7.0, 13.0,  5.0) / 15.0 - 0.5;"                     + "\n" +
-""                                                                                     + "\n" +
-"    ivec2 i2Index = coreIntMod(i2PixelCoord, 4);"                                     + "\n" +
-"    for(int i = 0; i < 4; i++)"                                                       + "\n" +
-"    {"                                                                                + "\n" +
-"        for(int j = 0; j < 4; j++)"                                                   + "\n" +
-"        {"                                                                            + "\n" +
-"            if((i == i2Index.y) && (j == i2Index.x)) return c_m4Matrix[i][j];"        + "\n" +
-"        }"                                                                            + "\n" +
-"    }"                                                                                + "\n" +
-"}"                                                                                    + "\n" +
-"float coreDither() {return coreDither(ivec2(gl_FragCoord.xy));}"                      + "\n";
+"precision highp float;"                                                                       + "\n" +
+""                                                                                             + "\n" +
+"uniform mediump vec4 u_v4Color;"                                                              + "\n" +
+""                                                                                             + "\n" +
+"#if (__VERSION__ >= 300)"                                                                     + "\n" +
+"    #define coreIntMod(a,b) ((a) % (b))"                                                      + "\n" +
+"#else"                                                                                        + "\n" +
+"    int   coreIntMod(const in int   a, const in int b) {return (a - (b * (a / b)));}"         + "\n" +
+"    ivec2 coreIntMod(const in ivec2 a, const in int b) {return (a - (b * (a / b)));}"         + "\n" +
+"    ivec3 coreIntMod(const in ivec3 a, const in int b) {return (a - (b * (a / b)));}"         + "\n" +
+"    ivec4 coreIntMod(const in ivec4 a, const in int b) {return (a - (b * (a / b)));}"         + "\n" +
+"#endif"                                                                                       + "\n" +
+""                                                                                             + "\n" +
+"float coreDither(const in vec2 v2PixelCoord)"                                                 + "\n" +
+"{"                                                                                            + "\n" +
+"    return fract(52.9829189 * fract(dot(v2PixelCoord, vec2(0.06711056, 0.00583715)))) - 0.5;" + "\n" +
+"}"                                                                                            + "\n" +
+"float coreDither() {return coreDither(gl_FragCoord.xy);}"                                     + "\n";
 }
 
 
