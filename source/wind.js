@@ -214,12 +214,13 @@ WIND.SetupGraphics = function()
 
     // setup texturing and packing
     GL.hint(GL.GENERATE_MIPMAP_HINT, GL.NICEST);
-    GL.pixelStorei(GL.PACK_ALIGNMENT,   4);
-    GL.pixelStorei(GL.UNPACK_ALIGNMENT, 4);
-    GL.pixelStorei(GL.UNPACK_FLIP_Y_WEBGL, true);
+    GL.pixelStorei(GL.PACK_ALIGNMENT,      4);
+    GL.pixelStorei(GL.UNPACK_ALIGNMENT,    4);
+    GL.pixelStorei(GL.UNPACK_FLIP_Y_WEBGL, 1);
 
     // setup depth testing
     GL.enable(GL.DEPTH_TEST);
+    GL.disable(GL.POLYGON_OFFSET_FILL);
     GL.depthFunc(GL.LEQUAL);
     GL.depthMask(true);
     GL.clearDepth(1.0);
