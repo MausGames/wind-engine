@@ -48,7 +48,7 @@ windShader.GLOBAL_VERTEX =
 
 // ****************************************************************
 windShader.GLOBAL_FRAGMENT =
-"precision highp float;"                                                                       + "\n" +
+(UTILS.bDetectMobile ? "precision mediump float;" : "precision highp float;")                  + "\n" +
 ""                                                                                             + "\n" +
 "uniform mediump vec4 u_v4Color;"                                                              + "\n" +
 ""                                                                                             + "\n" +

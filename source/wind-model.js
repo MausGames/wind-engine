@@ -88,7 +88,7 @@ Create(afVertexData, aiIndexData)
     // create index buffer
     this.m_pIndexBuffer = GL.createBuffer();
     GL.bindBuffer(GL.ELEMENT_ARRAY_BUFFER, this.m_pIndexBuffer);
-    GL.bufferData(GL.ELEMENT_ARRAY_BUFFER, new Uint16Array(aiIndexData), GL.STATIC_DRAW);
+    GL.bufferData(GL.ELEMENT_ARRAY_BUFFER, (UTILS.bDetectMobile && (this.m_iNumVertices <= 256)) ? new Uint8Array(aiIndexData) : new Uint16Array(aiIndexData), GL.STATIC_DRAW);
 
     return this;
 }

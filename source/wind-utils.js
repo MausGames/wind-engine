@@ -51,6 +51,34 @@ UTILS.asQueryParam = function()
 
 
 // ****************************************************************
+// detect mobile environment
+UTILS.bDetectMobile = function()
+{
+    if("userAgentData" in navigator)
+    {
+        // check the user-agent client hint
+        return navigator.userAgentData.mobile;
+    }
+    else
+    {
+        const asPattern =
+        [
+            "Mobi",
+            "Android",
+            "iPhone",
+            "iPad"
+        ];
+
+        // check the user-agent string
+        return asPattern.some((sItem) =>
+        {
+            return navigator.userAgent.includes(sItem);
+        });
+    }
+}();
+
+
+// ****************************************************************
 UTILS.ToInt = function(fValue)
 {
     return fValue | 0;
